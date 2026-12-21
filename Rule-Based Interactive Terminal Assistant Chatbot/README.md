@@ -51,3 +51,12 @@ You: bye
 - Matching is keyword-based, so questions with unusual wording may get the fallback message.
 - Multi-word phrases like "good morning" depend on exact matching.
 - Answers come only from `sample_faq.json`, so updating the bot means editing that file.
+  
+## How it works
+
+1. The bot asks for input and cleans it by removing spaces and making it lowercase.
+2. If the input is an exit word (`bye`, `quit`, or `exit`), the bot stops.
+3. The input is split into words. Each word is compared with the keyword lists using `difflib`, so misspellings still match.
+4. If a topic matches, the bot prints the answer from `sample_faq.json`.
+5. If a greeting matches, the bot replies with a friendly message.
+6. If nothing matches, the bot prints a "Sorry" message.
